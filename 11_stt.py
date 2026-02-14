@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Speech to Text using ElevenLabs Realtime API
+Speech to Text using ElevenLabs Realtime API 
 Streams microphone audio over WebSocket for low-latency transcription.
-Inputs final text to claude_chat.py.
+Inputs final text to claude_chat.py..
 
 Files:
 files/elevencreds.txt: API key for elevenlabs
