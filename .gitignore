@@ -1,4 +1,5 @@
 *.txt
 *.mp3
+!files/baseline.mp3
 *.csv
 venv/
