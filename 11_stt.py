@@ -55,9 +55,9 @@ def load_api_key(creds_path: str = "files/elevencreds.txt") -> str:
     return path.read_text().strip()
 
 
-FOLLOWUP_WINDOW = 8.0
+FOLLOWUP_WINDOW = 5.0
 INTERRUPT_RMS = 3000  # mic volume threshold to interrupt playback (overwritten by calibration)
-CALIBRATION_MULTIPLIER = 1.5  # interrupt threshold = peak speaker bleed * this
+CALIBRATION_MULTIPLIER = 2.0  # interrupt threshold = peak speaker bleed * this
 
 
 def calibrate_interrupt_threshold(mp3_path: str) -> float:
@@ -101,7 +101,7 @@ last_response_time = 0.0
 
 def send_to_claude_chat(text: str, mute_event: threading.Event, interrupt_event: threading.Event, force: bool = False):
     global last_response_time
-    chat_script = os.path.join(SCRIPT_DIR, "claude_chat.py")
+    chat_script = os.path.join(SCRIPT_DIR, "claude_chat_sdk.py")
     if not os.path.exists(chat_script):
         print(f"Warning: {chat_script} not found, skipping chat input.", file=sys.stderr)
         return
@@ -233,8 +233,6 @@ def main():
                         save_transcript(text)
                         if "charlie fireball" in text.lower():
                             webbrowser.open("https://www.youtube.com/watch?v=HMqgVXSvwGo")
-                        if "i love you" in text.lower():
-                            send_to_claude_chat('say "You have a girlfriend, bro."', mute_event, interrupt_event, force=True)
                         if "shot" in text.lower() and any(w in text.lower() for w in ["should", "shall"]):
                             answer = random.choice(["yes", "no"])
                             print(f'say "hell {answer} brother!"')

@@ -1,5 +1,10 @@
-*.txt
+credentials.txt
+elevencreds.txt
+messages.txt
+system.txt
+claude_credentials.txt
 *.mp3
 !files/baseline.mp3
+files/transcripts/
 *.csv
 venv/
